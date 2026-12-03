@@ -3,20 +3,23 @@ on:
   issues:
     types:
       - opened
-      
+
+# Both steps authenticate with the project token below; the workflow token is unused.
+permissions: {}
+
 jobs:
   add-to-project:
     name: Add issue to project
     runs-on: ubuntu-latest
     steps:
     - name: Add to project
-      uses: actions/add-to-project@v2.0.1
+      uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2.0.1
       with:
         project-url: https://github.com/orgs/apollographql/projects/21
         github-token: ${{ secrets.PROMETHEUS_PROJECT_ACCESS_SECRET }}
     - name: Set project variables
       if: ${{ success() }}
-      uses: austenstone/project-update@v1
+      uses: austenstone/project-update@278a02d8a65745b07c82d59d13624cdc2213d7c2 # v1
       with:
         project-number: 21
         item-id: ${{ github.event.number }}
