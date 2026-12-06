@@ -116,6 +116,24 @@ This command will take your downloaded schema and your local operations and comb
 
 You will need to replace one placeholder: The location of your target's root folder. 
 
+### Choose code generation output
+
+Use the `outputFormat` property on `ApolloCodegenOptions` to choose where generated Swift files are written:
+
+- `.singleFile(atFileURL:)` writes everything to one file. The URL must point to a file.
+- `.multipleFiles(inFolderAtURL:)` writes individual files to a folder. The URL must point to a folder.
+
+These additional options affect what is generated or how it is emitted:
+
+- `only` parses all input files but generates output only for the operation file at the supplied URL.
+- `operationIDsURL` writes an operation-ID JSON map and adds operation IDs as properties on generated operation types.
+- `namespace` places generated declarations in the specified namespace.
+- `modifier` controls the access modifier used for generated declarations.
+- `omitDeprecatedEnumCases` excludes deprecated enum cases from generated code.
+- `suppressSwiftMultilineStringLiterals` prevents generated code from using multiline string literals.
+
+The `includes` and `excludes` options select the GraphQL operation inputs; they do not change the output destination. See [`ApolloCodegenOptions`](https://github.com/apollographql/apollo-ios/blob/0.x-legacy/Sources/ApolloCodegenLib/ApolloCodegenOptions.swift) for the complete list of options and defaults.
+
 ## Running as a script
 
 To run the script using the command line, `cd` into the `ApolloCodegen` directory and run the following command: 
