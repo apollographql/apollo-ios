@@ -6,7 +6,7 @@ import ApolloAPI
 // MARK: Internal
 
 extension DataDict {
-  enum MergeError: Error, LocalizedError, Equatable {
+  enum MergeError: Error, LocalizedError, Equatable, @unchecked Sendable {
     case emptyMergePath
     case dataTypeNotAccessibleByPathComponent(PathComponent)
     case invalidPathComponentForDataType(PathComponent, String)

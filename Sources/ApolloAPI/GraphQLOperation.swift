@@ -35,7 +35,7 @@ public struct OperationDocument: Sendable {
 /// This data represents the `Definition` for a `Document` as defined in the GraphQL Spec.
 /// In the case of the Apollo client, the definition will always be an `ExecutableDefinition`.
 /// - See: [GraphQLSpec - Document](https://spec.graphql.org/draft/#Document)
-public struct OperationDefinition: Sendable {
+public struct OperationDefinition: @unchecked Sendable {
   let operationDefinition: String
   let fragments: [any Fragment.Type]?
 

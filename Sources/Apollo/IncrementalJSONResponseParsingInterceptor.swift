@@ -7,7 +7,7 @@ import ApolloAPI
 /// `HTTPResponse`.
 public struct IncrementalJSONResponseParsingInterceptor: ApolloInterceptor {
 
-  public enum ParsingError: Error, LocalizedError {
+  public enum ParsingError: Error, LocalizedError, @unchecked Sendable {
     case noResponseToParse
     case couldNotParseToJSON(data: Data)
     case mismatchedCurrentResultType
